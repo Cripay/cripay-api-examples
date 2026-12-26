@@ -23,9 +23,9 @@ The user's own wallet signs, or the user sends to an address made for that swap;
 
 Set a fee of up to 1% on the key in the console, and the wallet that receives it. It is charged on the routes that can pay a second recipient; on the other routes your fee is 0, and each route of the quote says which. The user sees your fee as its own line before signing, with your business name. Cripay's own fee stays the same: 0.25%, or 0.10% between dollar stablecoins.
 
-## White label
+## Your colors
 
-By default the widget shows "Powered by Cripay" under the swap. Turn on white label on the key to remove it: the widget then names your business and links to your terms, which white label needs.
+The widget always shows "Powered by Cripay" under the swap. It takes your site's look: `theme` (`light`, `dark` or `auto`) and `accent` and `background` with any colour. For a fully custom design, build your own interface on the [swap API](https://cripay.app/developers/swap-api) or the `@cripay/swap` TypeScript client.
 
 ## Get a publishable key
 
