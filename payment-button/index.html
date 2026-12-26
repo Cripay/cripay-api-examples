@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cripay buy button example</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #0f172a; }
+    .card { border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <h1>Pay with crypto</h1>
+
+  <!--
+    1. embed.js turns the buttons below into Cripay buttons. Load it once per page.
+
+    data-store  Only needed for the cart (section 3): your store page name, set in the
+                console under Settings, Store page. Remove it if you only use buy buttons.
+    data-mode   Optional. Add data-mode="test" to try the cart with your test products.
+  -->
+  <script src="https://cripay.app/embed.js" data-store="your-store-name" defer></script>
+
+  <!--
+    2. Buy button. In the console, open a product and use "Add to your website",
+       or replace prod_YOUR_PRODUCT_ID with your product's id.
+       A click opens the product page in a window over this page, where the buyer
+       picks a quantity and pays.
+  -->
+  <div class="card">
+    <h2>Ceramic mug</h2>
+    <button type="button" class="cripay-button" data-cripay-product="prod_YOUR_PRODUCT_ID">Buy now</button>
+  </div>
+
+  <!--
+    3. Cart. Each button adds a product to a cart kept in the buyer's browser.
+       data-cripay-add       The product id to add.
+       data-cripay-quantity  Optional. How many to add (1 if left out).
+       A cart button appears in the corner once something is in the cart. It opens
+       your store's cart in a window, and the buyer pays for everything in one payment.
+       To use your own element instead, put data-cripay-cart on it, and
+       data-cripay-cart-count on the element that should show the count.
+  -->
+  <div class="card">
+    <h2>Sticker pack</h2>
+    <button data-cripay-add="prod_YOUR_PRODUCT_ID">Add to cart</button>
+    <button data-cripay-add="prod_YOUR_PRODUCT_ID" data-cripay-quantity="2">Add two</button>
+  </div>
+</body>
+</html>

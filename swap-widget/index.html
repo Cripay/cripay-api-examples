@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cripay swap widget example</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; color: #0f172a; }
+  </style>
+</head>
+<body>
+  <h1>Swap and bridge</h1>
+  <p>Swap a coin or move it to another network from your own wallet.</p>
+
+  <!--
+    1. The script defines the <cripay-swap> element. Load it once per page.
+  -->
+  <script src="https://cripay.app/widget/swap.js" defer></script>
+
+  <!--
+    2. The widget. Attributes override the key's settings in the Cripay console.
+
+    publishable-key  Required. Your swap widget key, cpk_live_… or cpk_test_…
+                     (console: Developers, create a swap widget key). It only works
+                     from the origins you list on the key.
+    theme            light, dark or auto.
+    from, to         The first pair shown, as network:COIN, for example base:USDC.
+
+    Optional attributes, all documented at
+    https://docs.cripay.app/docs/guides/swap-widget :
+
+    accent           A colour, for example #2563eb.
+    background       A colour, for example #2563eb.
+    radius           Corner radius in pixels, 0 to 24.
+    networks         The networks offered, comma separated, for example base,arbitrum,solana.
+    locale           en, es, pt, de, fr, id, ru, tr or vi.
+
+    Example with every option:
+    <cripay-swap publishable-key="cpk_live_YOUR_PUBLISHABLE_KEY" theme="light"
+      accent="#2563eb" background="#ffffff" radius="16"
+      from="base:USDC" to="solana:USDC" networks="base,arbitrum,solana" locale="en"></cripay-swap>
+  -->
+  <cripay-swap publishable-key="cpk_live_YOUR_PUBLISHABLE_KEY" theme="dark" from="base:USDC" to="solana:USDC"></cripay-swap>
+
+  <!--
+    3. Optional: the element tells your page what happens.
+  -->
+  <script>
+    const el = document.querySelector("cripay-swap");
+    el.addEventListener("cripay:swap-started", (e) => console.log("signed", e.detail.id));
+    el.addEventListener("cripay:swap-final", (e) => console.log(e.detail.swap.status)); // success, refunded, failed or expired
+    el.addEventListener("cripay:error", (e) => console.log(e.detail.code)); // origin_not_allowed, swap_widget_unavailable…
+  </script>
+
+  <!--
+    For a page that cannot run scripts, use a plain iframe instead of steps 1 to 3:
+    <iframe src="https://cripay.app/widget/swap?key=cpk_live_YOUR_PUBLISHABLE_KEY&theme=dark" style="width:100%;height:640px;border:0" allow="clipboard-write"></iframe>
+  -->
+</body>
+</html>
