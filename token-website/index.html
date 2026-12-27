@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!--
+    Token website template with a buy box.
+    Replace everything that starts with YOUR (search the file for "YOUR").
+    Docs: https://cripay.app/developers/token-swap-widget
+  -->
+  <title>YOUR TOKEN (YOURSYMBOL)</title>
+  <meta name="description" content="YOUR TOKEN: one sentence about your token. Buy it here with SOL, ETH, USDC or another listed coin, straight to your own wallet.">
+  <meta property="og:title" content="YOUR TOKEN (YOURSYMBOL)">
+  <meta property="og:description" content="One sentence about your token.">
+  <meta property="og:type" content="website">
+  <!-- <meta property="og:image" content="https://YOUR_SITE/og.png"> -->
+  <!-- <link rel="icon" href="logo.png"> -->
+  <style>
+    /* Colours: change these four. Pass the same accent and background to the widget below. */
+    :root {
+      --bg: #0b1020;
+      --card: #131a2e;
+      --text: #e8ebf5;
+      --muted: #9aa3bd;
+      --accent: #7c5cff;
+      --line: #252e48;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--text); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; text-decoration: none; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--accent); color: #fff; font-weight: 800; font-size: 15px;
+    }
+    .logo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 15px; }
+    nav a:hover { color: var(--text); }
+    .hero { display: grid; grid-template-columns: 1fr 440px; gap: 48px; align-items: start; padding: 40px 0 56px; }
+    h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.02em; }
+    .lede { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+    .label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 8px; }
+    .address {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 10px 14px;
+    }
+    .address code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
+    .address button {
+      flex: none; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer;
+      background: var(--accent); color: #fff; font: inherit; font-size: 14px; font-weight: 600;
+    }
+    .hint { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+    .buy { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 12px; }
+    section { padding: 40px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 26px; margin: 0 0 14px; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; margin: 0; list-style: none; }
+    .links a {
+      display: inline-block; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px;
+      text-decoration: none; background: var(--card);
+    }
+    .links a:hover { border-color: var(--accent); }
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 16px; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#">
+        <!-- Your logo: replace the initials with <img src="logo.png" alt=""> -->
+        <span class="logo" aria-hidden="true">YT</span>
+        <span>YOUR TOKEN</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#buy">Buy</a>
+        <a href="#about">About</a>
+        <a href="#links">Links</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <h1>YOUR TOKEN</h1>
+          <p class="lede">A short description of your token: what it is and who it is for, in one or two sentences.</p>
+
+          <!--
+            Your token's address, so visitors can compare it with the one the buy box shows.
+            Copy it from your token's page on its network's block explorer, whole.
+            Use the same address in the widget's "to" attribute below.
+          -->
+          <p class="label">Token address (Solana)</p>
+          <div class="address">
+            <code id="token-address">YOUR_TOKEN_ADDRESS</code>
+            <button type="button" id="copy-address" aria-label="Copy the token address">Copy</button>
+          </div>
+          <p class="hint">Check that the address in the buy box is this one before you sign.</p>
+        </div>
+
+        <div class="buy" id="buy">
+          <!--
+            1. The script defines the <cripay-swap> element. Load it once per page.
+          -->
+          <script src="https://cripay.app/widget/swap.js" defer></script>
+
+          <!--
+            2. The buy box, with your token fixed.
+
+            publishable-key  Required. Your key, cpk_live_… or cpk_test_…
+                             (console: Your website, then Swap). It works only on
+                             the sites you write there; a test key also on http://localhost.
+            to               Your token, network:ADDRESS. It must be on your key.
+                             Networks: solana, ton, ethereum, base, bnb, arbitrum,
+                             polygon, optimism, avalanche. Examples:
+                             solana:YOUR_MINT  base:0xYOUR_CONTRACT  ton:YOUR_JETTON_ADDRESS
+            to-fixed         Visitors cannot change the token they receive
+                             (the box then only buys).
+            theme            light, dark or auto.
+            accent           A colour, for example #7c5cff.
+            background       A colour, for example #131a2e.
+
+            Optional, all documented at https://docs.cripay.app/docs/guides/swap-widget :
+
+            amount           The amount suggested, in the coin they pay with: 50
+            tokens           Which of your key's tokens to show, network:ADDRESS, comma separated.
+            own-tokens-only  Only the tokens on your key can be received.
+            radius           Corner radius in pixels, 0 to 24.
+            locale           en, es, pt, de, fr, id, ru, tr or vi.
+
+            The widget always shows "Powered by Cripay".
+          -->
+          <cripay-swap
+            publishable-key="cpk_live_YOUR_PUBLISHABLE_KEY"
+            to="solana:YOUR_TOKEN_ADDRESS"
+            to-fixed
+            theme="dark"
+            accent="#7c5cff"
+            background="#131a2e"></cripay-swap>
+
+          <!--
+            For a page that cannot run scripts, use a plain iframe instead of steps 1 and 2:
+            <iframe src="https://cripay.app/widget/swap?key=cpk_live_YOUR_PUBLISHABLE_KEY&to=solana:YOUR_TOKEN_ADDRESS&to_fixed=1&theme=dark" style="width:100%;height:720px;border:0;color-scheme:normal" allow="clipboard-write"></iframe>
+          -->
+        </div>
+      </div>
+
+      <section id="about">
+        <h2>About YOUR TOKEN</h2>
+        <p>A few sentences about your token, its community and where it trades. Keep it factual: what it is, on which network, and where people can talk to you.</p>
+      </section>
+
+      <section id="links">
+        <h2>Links</h2>
+        <!-- Replace each link, and delete the ones you do not use. -->
+        <ul class="links">
+          <li><a href="https://YOUR_EXPLORER_LINK" rel="noopener">Block explorer</a></li>
+          <li><a href="https://x.com/YOUR_HANDLE" rel="noopener">X</a></li>
+          <li><a href="https://t.me/YOUR_GROUP" rel="noopener">Telegram</a></li>
+          <li><a href="https://discord.gg/YOUR_INVITE" rel="noopener">Discord</a></li>
+          <li><a href="https://YOUR_CHART_LINK" rel="noopener">Chart</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>YOUR TOKEN. Always check the token address before you buy.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Copy the token address shown on the page.
+    const button = document.getElementById("copy-address");
+    button.addEventListener("click", async () => {
+      const address = document.getElementById("token-address").textContent.trim();
+      try {
+        await navigator.clipboard.writeText(address);
+        button.textContent = "Copied";
+      } catch {
+        button.textContent = "Select and copy";
+      }
+      setTimeout(() => { button.textContent = "Copy"; }, 2000);
+    });
+
+    // Optional: the buy box tells your page what happens.
+    const swap = document.querySelector("cripay-swap");
+    swap.addEventListener("cripay:swap-final", (e) => console.log(e.detail.swap.status)); // success, refunded, failed or expired
+    swap.addEventListener("cripay:error", (e) => console.log(e.detail.code)); // origin_not_allowed, swap_widget_unavailable…
+  </script>
+</body>
+</html>
