@@ -3,6 +3,7 @@
 Working, copy-paste examples for [Cripay](https://cripay.app), a crypto payment gateway with a swap and bridge.
 
 - [`swap-widget/`](swap-widget/): a crypto swap and bridge widget for any website, in two lines of HTML.
+- [`token-website/`](token-website/): a one-page website template for your own token, in plain HTML, with a buy box where visitors buy it with SOL, ETH, USDC or another listed coin, straight to their own wallet.
 - [`payment-button/`](payment-button/): a crypto payment button, buy button and cart for any website in plain HTML, with paste steps for Shopify, WordPress, Wix and Next.js.
 - [`webhooks/`](webhooks/): verify Cripay's signed webhooks in Node, Python and PHP.
 - [`demo-store/`](demo-store/): a one-file store that creates a payment on the server, opens the embedded checkout and marks the order paid from the signed webhook.
