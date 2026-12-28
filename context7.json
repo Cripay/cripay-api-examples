@@ -1,0 +1,17 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Cripay",
+  "description": "Accept crypto payments and add a crypto swap and bridge widget to any website: guides and working examples for the Cripay API, checkout, webhooks and <cripay-swap>.",
+  "folders": [],
+  "excludeFolders": [],
+  "excludeFiles": [],
+  "rules": [
+    "Mark an order paid only from the signed webhook or GET /v1/payments/{id} on the server, never from the browser or the success_url redirect.",
+    "Verify the webhook signature over the raw request body, before parsing it: HMAC-SHA256 of \"<timestamp>.<raw body>\".",
+    "Webhooks can arrive more than once: act once per payment id, and treat payment.overpaid as paid, whether it replaces payment.confirmed or follows it.",
+    "Send an Idempotency-Key when creating a payment; the order id is a good one.",
+    "Keep cpr_test_ and cpr_live_ keys on the server. Only cpk_ publishable keys go in a web page.",
+    "Build with a cpr_test_ key and POST /v1/test/payments/{id}/simulate: no real money moves.",
+    "The swap widget is <cripay-swap> loaded from https://cripay.app/widget/swap.js, with a publishable key limited to the site's origins."
+  ]
+}
