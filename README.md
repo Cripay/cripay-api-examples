@@ -1,6 +1,6 @@
 # Cripay API examples
 
-Working, copy-paste examples for [Cripay](https://cripay.app), a crypto payment gateway with a swap and bridge.
+Working, copy-paste examples for [Cripay](https://cripay.app), a crypto payment gateway: accept USDT, USDC and Bitcoin payments, verify webhooks, and add a crypto swap widget to any website.
 
 ## Guides
 
